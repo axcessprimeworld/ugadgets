@@ -1,7 +1,6 @@
 import Link from "next/link";
 import CartLink from "./CartLink";
-
-const CATS = ["Phones", "Audio", "Smart home", "Wearables", "Accessories"];
+import { CATEGORIES } from "@/lib/categories";
 
 export default function SiteHeader() {
   return (
@@ -13,7 +12,7 @@ export default function SiteHeader() {
             ugadgets<span className="accent">.lk</span>
           </Link>
           <nav aria-label="Main" className="nav">
-            {CATS.map((c) => (
+            {CATEGORIES.map((c) => (
               <Link key={c} href={`/products?category=${encodeURIComponent(c)}`}>
                 {c}
               </Link>

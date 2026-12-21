@@ -4,7 +4,9 @@ A small online store for ugadgets.lk built with Next.js and Supabase.
 
 **What it does:** product pages, cart, checkout, and orders saved to a database. Customers pay by **bank transfer** or **cash on delivery**. There is no payment gateway.
 
-**What it does not do yet:** admin screens (use the Supabase dashboard), stock reduction, order emails, customer accounts, delivery-fee rules by city.
+**Admin:** a password-protected page at `/admin` to add and edit products (with photo upload), see orders, and update order and payment status. Stock is taken off when you confirm an order and put back if you cancel it.
+
+**What it does not do yet:** order emails, customer accounts, delivery-fee rules by city.
 
 ## Run it on your computer
 
@@ -25,9 +27,20 @@ Open http://localhost:3000. Without Supabase set up, the site shows sample produ
    - Your bank details, WhatsApp number and delivery fee.
 4. Restart `npm run dev` and place a test order.
 
-## Manage products and orders
+## Admin page
 
-Use Supabase, Table editor.
+Add these two settings in Vercel (or `.env.local`), then redeploy:
+
+- `ADMIN_PASSWORD`: the password you will type at `/admin/login`. Choose a long one.
+- `ADMIN_SESSION_SECRET`: a random string of at least 32 characters, used to sign the login cookie.
+
+Then open `/admin`. Photos are stored in the public Supabase Storage bucket `products` (created by the setup).
+
+Login sessions last 12 hours. Change `ADMIN_SESSION_SECRET` to log everyone out.
+
+## Managing data directly in Supabase
+
+You can also use Supabase, Table editor.
 
 - **Products:** edit `name`, `price_lkr`, `stock`, `image_url` and `active`. Set `active` to false to hide a product. Prices are whole rupees.
 - **Orders:** every order appears in the `orders` table with its items in `order_items`. Change `status` (`pending`, `confirmed`, `shipped`, `delivered`, `cancelled`) and `payment_status` (`unpaid`, `paid`) yourself.

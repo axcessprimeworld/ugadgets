@@ -1,10 +1,9 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { getProducts } from "@/lib/products";
+import { CATEGORIES } from "@/lib/categories";
 
 export const revalidate = 60;
-
-const CATEGORIES = ["Phones & tablets", "Audio", "Smart home", "Wearables", "Chargers & power", "Accessories"];
 
 export default async function Home() {
   const products = (await getProducts()).slice(0, 8);

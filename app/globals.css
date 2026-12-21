@@ -105,3 +105,48 @@ form.stack { display: flex; flex-direction: column; gap: 16px; background: #fff;
 .col { display: flex; flex-direction: column; gap: 10px; }
 .muted-light { color: #9aa4b2; }
 @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+/* ---------- Admin ---------- */
+.admin-root { min-height: 100vh; background: var(--bg); }
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.login-card { width: 100%; max-width: 380px; }
+.admin-shell { display: flex; flex-wrap: wrap; min-height: 100vh; }
+.admin-side { flex: 0 0 230px; background: #fff; border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 24px; }
+.admin-side .logo { padding: 0 12px; }
+.admin-nav { display: flex; flex-direction: column; gap: 4px; }
+.admin-nav a { text-decoration: none; min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 10px; font-weight: 500; }
+.admin-nav a:hover { background: var(--bg); }
+.admin-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 12px; font-size: 14px; }
+.admin-side-foot a { color: var(--accent); font-weight: 600; text-decoration: none; min-height: 32px; display: flex; align-items: center; }
+.admin-main { flex: 999 1 560px; min-width: 0; padding: 32px 40px 64px; display: flex; flex-direction: column; gap: 20px; }
+.admin-h1 { font-size: 32px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-h2 { font-size: 20px; margin: 8px 0 0; }
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+.stat strong { font: 700 32px var(--display); }
+.atable { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: clip; font-size: 14px; display: block; overflow-x: auto; }
+.atable thead, .atable tbody { display: table; width: 100%; table-layout: auto; }
+.atable th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.atable td { padding: 12px 16px; border-bottom: 1px solid #eef1f5; vertical-align: middle; }
+.atable tbody tr:last-child td { border-bottom: 0; }
+.atable .r { text-align: right; }
+.atable a { color: var(--accent); font-weight: 600; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { min-height: 36px; padding: 0 16px; display: flex; align-items: center; border-radius: 999px; border: 1px solid var(--line); background: #fff; text-decoration: none; font-size: 14px; font-weight: 600; }
+.tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; background: #e8ecf2; color: #3a424d; }
+.chip-pending, .chip-unpaid { background: #fff0cc; color: #7a4b00; }
+.chip-confirmed, .chip-shipped { background: #dce7ff; color: #1537a8; }
+.chip-delivered, .chip-paid { background: #ddf3e8; color: #0b5d3b; }
+.chip-cancelled { background: #ffe3e0; color: #9b1c12; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.stack-plain { display: flex; flex-direction: column; gap: 14px; }
+.field select { min-height: 48px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; font: 400 16px Inter, sans-serif; background: #fff; color: var(--ink); }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 500; min-height: 44px; }
+.check input { width: 18px; height: 18px; }
+.prow { display: flex; align-items: center; gap: 12px; }
+.thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--tile); flex: none; }
+.preview { width: 160px; height: 160px; object-fit: cover; border-radius: 12px; background: var(--tile); }
+@media (max-width: 640px) { .admin-main { padding: 24px 20px 48px; } }
